@@ -1,0 +1,19 @@
+{
+  "name": "mozi-basic",
+  "version": "1.0.0",
+  "description": "Minimal full-stack CineDavid seat reservation app using JSON storage",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3"
+  }
+}

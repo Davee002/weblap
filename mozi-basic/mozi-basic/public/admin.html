@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="hu" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineDavid – Admin</title>
+  <link rel="stylesheet" href="/assets/css/style.css" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <style>
+    /* Admin oldal saját stílusai */
+    .a-header {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--header-bg); border-bottom: 1px solid var(--border);
+      padding: 0 32px; backdrop-filter: blur(10px);
+    }
+    .a-header-inner {
+      display: flex; align-items: center; gap: 24px; height: 64px;
+      max-width: 1400px; margin: 0 auto;
+    }
+    .a-logo { font-family: var(--display); font-size: 1.8rem; letter-spacing: 3px; color: var(--text); text-decoration: none; }
+    .a-logo span { color: var(--red); }
+    .a-badge { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--red); border: 1px solid var(--red); padding: 3px 8px; border-radius: 3px; }
+    .a-header-nav { display: flex; gap: 4px; flex: 1; }
+    .a-header-nav a { color: var(--text2); font-size: 0.9rem; text-transform: uppercase; text-decoration: none; padding: 6px 12px; border-radius: 4px; transition: all 0.2s; }
+    .a-header-nav a:hover { color: var(--text); background: rgba(255,255,255,0.06); }
+
+    .a-main { max-width: 1400px; margin: 0 auto; padding: 28px 32px; }
+    .a-title { font-family: var(--display); font-size: 2.2rem; letter-spacing: 2px; color: var(--text); margin: 0 0 24px; }
+
+    /* Statisztika kártyák */
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 32px; }
+    .stat-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px; padding: 20px 24px; }
+    .stat-label { font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; color: var(--text2); margin-bottom: 8px; }
+    .stat-value { font-family: var(--display); font-size: 3rem; color: var(--red); line-height: 1; }
+
+    /* Fülek */
+    .a-tabs { display: flex; gap: 0; border-bottom: 1px solid var(--border); margin-bottom: 24px; overflow-x: auto; }
+    .tab-btn { background: transparent; border: none; border-bottom: 2px solid transparent; font-family: var(--condensed); font-size: 0.95rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text2); padding: 12px 22px; cursor: pointer; white-space: nowrap; transition: color 0.2s; margin-bottom: -1px; }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active { color: var(--red); border-bottom-color: var(--red); }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    /* Panel – egy összefoglaló keret */
+    .panel { background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 16px; overflow: hidden; }
+    .panel-header { display: flex; align-items: center; gap: 10px; padding: 14px 20px; border-bottom: 1px solid var(--border); }
+    .panel-title { font-family: var(--condensed); font-size: 0.95rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text); }
+    .panel-body { padding: 20px; }
+
+    /* Formsor – egymás mellé kerülő form elemek */
+    .form-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+    .form-field { display: flex; flex-direction: column; gap: 5px; flex: 1; min-width: 140px; }
+    .form-field.shrink { flex: 0 0 auto; }
+
+    .delete-btn { background: transparent; border: 1px solid rgba(230,0,92,0.4); color: var(--red); font-size: 0.72rem; padding: 4px 12px; border-radius: 4px; cursor: pointer; transition: all 0.2s; }
+    .delete-btn:hover { background: var(--red); color: #fff; }
+    .btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--text2); font-family: var(--condensed); font-size: 0.85rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 9px 16px; border-radius: 6px; cursor: pointer; transition: all 0.2s; height: 42px; }
+    .btn-ghost:hover { border-color: var(--red); color: var(--red); }
+    .btn-ghost.active { border-color: var(--cyan); color: var(--cyan); }
+
+    .segmented { display: flex; background: var(--bg3); border: 1px solid var(--border); border-radius: 6px; padding: 3px; gap: 3px; height: 42px; }
+    .segmented button { flex: 1; background: transparent; color: var(--text2); border: none; border-radius: 4px; font-family: var(--mono); font-size: 0.75rem; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; transition: all 0.2s; }
+    .segmented button.active { background: var(--red); color: #fff; }
+
+    .table-wrap { overflow-x: auto; }
+    .filter-row { padding: 16px 20px 0; }
+
+    /* Szavazás admin sorok */
+    .poll-admin-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+    .poll-admin-row strong { color: var(--cyan); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    /* Értesítő üzenet alul-jobbra */
+    #adminMessage { display: none; position: fixed; bottom: 28px; right: 28px; z-index: 999; padding: 12px 20px; border-radius: 6px; font-size: 0.85rem; background: var(--card-bg); border: 1px solid var(--border); box-shadow: 0 4px 20px rgba(0,0,0,0.4); min-width: 200px; }
+    #adminMessage.success { border-left: 3px solid var(--success); color: var(--success); }
+    #adminMessage.error   { border-left: 3px solid var(--red); color: var(--red); }
+
+    @media (max-width: 900px) { .stats-grid { grid-template-columns: 1fr 1fr; } .grid-2 { grid-template-columns: 1fr; } .a-main { padding: 16px; } }
+    @media (max-width: 480px) { .stats-grid { grid-template-columns: 1fr; } .a-header { padding: 0 16px; } }
+  </style>
+</head>
+<body>
+
+  <header class="a-header">
+    <div class="a-header-inner">
+      <a href="/" class="a-logo">Cine<span>David</span></a>
+      <span class="a-badge">Admin</span>
+      <nav class="a-header-nav">
+        <a href="/">Főoldal</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" title="Téma váltása">
+        <span class="icon-moon">🌙</span><span class="icon-sun">☀️</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="a-main">
+
+    <h1 class="a-title">Adminisztrációs panel</h1>
+
+    <!-- Statisztikák -->
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-label">Felhasználók</div><div class="stat-value" id="statUsers">—</div></div>
+      <div class="stat-card"><div class="stat-label">Filmek</div><div class="stat-value" id="statMovies">—</div></div>
+      <div class="stat-card"><div class="stat-label">Vetítések</div><div class="stat-value" id="statShowtimes">—</div></div>
+      <div class="stat-card"><div class="stat-label">Foglalások</div><div class="stat-value" id="statReservations">—</div></div>
+    </div>
+
+    <!-- Fül gombok -->
+    <div class="a-tabs">
+      <button class="tab-btn active" onclick="switchTab('users',this)">Felhasználók</button>
+      <button class="tab-btn" onclick="switchTab('movies',this)">Filmek</button>
+      <button class="tab-btn" onclick="switchTab('showtimes',this)">Vetítések</button>
+      <button class="tab-btn" onclick="switchTab('reservations',this)">Foglalások</button>
+      <button class="tab-btn" onclick="switchTab('poll',this)">Szavazás</button>
+    </div>
+
+    <!-- FELHASZNÁLÓK fül -->
+    <div id="tab-users" class="tab-content active">
+      <div class="panel">
+        <div class="panel-header"><span class="panel-title">💰 Egyenleg módosítása</span></div>
+        <div class="panel-body">
+          <form id="adminBalanceForm">
+            <div class="form-row">
+              <div class="form-field" style="flex:2;">
+                <label for="balanceUserSelect">Felhasználó</label>
+                <select id="balanceUserSelect" required></select>
+              </div>
+              <div class="form-field">
+                <label for="balanceAmountInput">Összeg (Ft)</label>
+                <input id="balanceAmountInput" type="number" min="0" required placeholder="0" />
+              </div>
+              <div class="form-field">
+                <label>&nbsp;</label>
+                <div class="segmented">
+                  <button type="button" id="balanceModeAdd" class="active">Növelés</button>
+                  <button type="button" id="balanceModeSet">Beállítás</button>
+                </div>
+              </div>
+              <div class="form-field shrink" style="display:flex;align-items:flex-end;">
+                <button type="submit">Módosítás</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header"><span class="panel-title">🔍 Felhasználók listája</span></div>
+        <div class="filter-row">
+          <div class="form-row" style="padding-bottom:12px;">
+            <div class="form-field"><label for="filterUserName">Keresés</label><input type="text" id="filterUserName" placeholder="Felhasználónév..." /></div>
+            <div class="form-field"><label for="filterUserRole">Jogosultság</label>
+              <select id="filterUserRole"><option value="">Összes</option><option value="moderator">Moderátor</option><option value="user">Felhasználó</option></select>
+            </div>
+            <div class="form-field shrink" style="display:flex;align-items:flex-end;"><button type="button" class="btn-ghost" onclick="resetFilter('user')">Törlés</button></div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table><thead><tr><th>ID</th><th>Felhasználó</th><th>Jogosultság</th><th>Egyenleg</th><th>Műveletek</th></tr></thead>
+          <tbody id="adminUserList"></tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- FILMEK fül -->
+    <div id="tab-movies" class="tab-content">
+      <div class="panel">
+        <div class="panel-header"><span class="panel-title">🎬 Új film hozzáadása</span></div>
+        <div class="panel-body">
+          <form id="adminAddMovieForm">
+            <div class="form-row">
+              <div class="form-field"><label for="movieTitleInput">Cím</label><input id="movieTitleInput" type="text" required placeholder="Film címe" /></div>
+              <div class="form-field" style="flex:2;"><label for="movieImageUrlInput">Plakát URL</label><input id="movieImageUrlInput" type="url" required placeholder="https://..." /></div>
+              <div class="form-field shrink" style="display:flex;align-items:flex-end;"><button type="submit">Hozzáadás</button></div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header"><span class="panel-title">🔍 Filmek listája</span></div>
+        <div class="filter-row">
+          <div class="form-row" style="padding-bottom:12px;">
+            <div class="form-field"><label for="filterMovieTitle">Keresés cím alapján</label><input type="text" id="filterMovieTitle" placeholder="Filmcím..." /></div>
+            <div class="form-field shrink" style="display:flex;align-items:flex-end;"><button type="button" class="btn-ghost" onclick="resetFilter('movie')">Törlés</button></div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table><thead><tr><th>ID</th><th>Kép</th><th>Cím</th><th>Műveletek</th></tr></thead>
+          <tbody id="adminMovieList"></tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- VETÍTÉSEK fül -->
+    <div id="tab-showtimes" class="tab-content">
+      <div class="panel">
+        <div class="panel-header"><span class="panel-title">📅 Új vetítés meghirdetése</span></div>
+        <div class="panel-body">
+          <form id="adminAddShowtimeForm">
+            <div class="form-row">
+              <div class="form-field" style="flex:2;"><label for="showtimeMovieSelect">Film</label><select id="showtimeMovieSelect" required></select></div>
+              <div class="form-field"><label for="showtimeDayInput">Dátum</label><input id="showtimeDayInput" type="date" required /></div>
+              <div class="form-field"><label for="showtimeTimeInput">Időpont</label><input id="showtimeTimeInput" type="time" required /></div>
+              <div class="form-field"><label for="showtimeRoomInput">Terem</label><select id="showtimeRoomInput" required></select></div>
+              <div class="form-field" style="min-width:110px;"><label for="showtimePriceInput">Ár (Ft)</label><input id="showtimePriceInput" type="number" min="1" required placeholder="2200" /></div>
+              <div class="form-field shrink" style="display:flex;align-items:flex-end;"><button type="submit">Kiírás</button></div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header"><span class="panel-title">🔍 Vetítések listája</span></div>
+        <div class="filter-row">
+          <div class="form-row" style="padding-bottom:12px;">
+            <div class="form-field"><label>Film</label><input type="text" id="filterShowtimeMovie" placeholder="Keresés..." /></div>
+            <div class="form-field"><label>Terem</label><select id="filterShowtimeRoom"></select></div>
+            <div class="form-field"><label>Nap</label><select id="filterShowtimeDay"></select></div>
+            <div class="form-field" style="min-width:100px;"><label>Min ár</label><input type="number" id="filterShowtimeMinPrice" placeholder="0" /></div>
+            <div class="form-field" style="min-width:100px;"><label>Max ár</label><input type="number" id="filterShowtimeMaxPrice" placeholder="∞" /></div>
+            <div class="form-field shrink" style="display:flex;align-items:flex-end;"><button type="button" class="btn-ghost" onclick="resetFilter('showtime')">Törlés</button></div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table><thead><tr><th>ID</th><th>Film</th><th>Terem</th><th>Időpont</th><th>Ár</th><th>Műveletek</th></tr></thead>
+          <tbody id="adminShowtimeList"></tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOGLALÁSOK fül -->
+    <div id="tab-reservations" class="tab-content">
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel-header"><span class="panel-title">➕ Új foglalás</span></div>
+          <div class="panel-body">
+            <form id="adminCreateReservationForm">
+              <div class="stack-gap-small">
+                <div class="form-field"><label>Felhasználó</label><select id="createUserSelect" required></select></div>
+                <div class="form-field"><label>Vetítés</label><select id="createShowtimeSelect" required></select></div>
+                <div class="form-field"><label>Szék</label><select id="createSeatSelect" required></select></div>
+                <button type="submit" style="width:100%;margin-top:8px;">Létrehozás</button>
+              </div>
+            </form>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-header"><span class="panel-title">✏️ Foglalás szerkesztése</span></div>
+          <div class="panel-body">
+            <form id="adminEditReservationForm">
+              <div class="stack-gap-small">
+                <div class="form-field"><label>Foglalás</label><select id="editReservationSelect" required></select></div>
+                <div class="form-field"><label>Felhasználó</label><select id="editUserSelect" required></select></div>
+                <div class="form-field"><label>Vetítés</label><select id="editShowtimeSelect" required></select></div>
+                <div class="form-field"><label>Szék</label><select id="editSeatSelect" required></select></div>
+                <button type="submit" style="width:100%;margin-top:8px;">Frissítés</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header"><span class="panel-title">🔍 Foglalások listája</span></div>
+        <div class="filter-row">
+          <div class="form-row" style="padding-bottom:12px;">
+            <div class="form-field"><label>Felhasználó</label><input type="text" id="filterResvUser" placeholder="Keresés..." /></div>
+            <div class="form-field"><label>Film</label><input type="text" id="filterResvMovie" placeholder="Keresés..." /></div>
+            <div class="form-field"><label>Terem</label><select id="filterResvRoom"></select></div>
+            <div class="form-field shrink" style="display:flex;align-items:flex-end;"><button type="button" class="btn-ghost" onclick="resetFilter('resv')">Törlés</button></div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table><thead><tr><th>ID</th><th>Felhasználó</th><th>Film</th><th>Időpont</th><th>Szék</th><th>Műveletek</th></tr></thead>
+          <tbody id="reservationList"></tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- SZAVAZÁS fül -->
+    <div id="tab-poll" class="tab-content">
+      <div class="panel">
+        <div class="panel-header"><span class="panel-title">🗳️ Szavazás kezelése</span></div>
+        <div class="panel-body">
+          <p style="color:var(--text2);font-size:0.9rem;margin-bottom:16px;">Az 5-ös terem klasszikus szavazás aktuális állása.</p>
+          <div id="pollAdminList" style="margin-bottom:20px;"></div>
+          <button type="button" id="resetPollBtn" class="btn-ghost">Szavazatok nullázása</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <div id="adminMessage"></div>
+
+  <script src="/assets/js/common.js"></script>
+  <script src="/assets/js/admin.js"></script>
+  <script>
+    // Téma betöltése és váltása
+    (function() {
+      const saved = localStorage.getItem('cinedavid-theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', saved);
+    })();
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('cinedavid-theme', next);
+    });
+
+    // Fül váltása – elrejti az inaktívakat, mutatja az aktívat
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+      document.getElementById('tab-' + tabId).classList.add('active');
+      btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="hu" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineDavid - Főoldal</title>
+  <link rel="stylesheet" href="/assets/css/style.css" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="site-logo"><h1>Cine<span>David</span></h1></a>
+      <nav id="mainNav" class="nav-links">
+        <a href="/">Főoldal</a>
+        <a href="/auth">Belépés</a>
+        <a href="/balance">Egyenleg</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" title="Téma váltása">
+        <span class="icon-moon">🌙</span>
+        <span class="icon-sun">☀️</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="carousel-wrapper" id="heroCarousel">
+    <div class="carousel-track" id="carouselTrack"></div>
+    <button class="carousel-nav prev" id="carouselPrev">&#8592;</button>
+    <button class="carousel-nav next" id="carouselNext">&#8594;</button>
+    <div class="carousel-dots" id="carouselDots"></div>
+  </div>
+
+  <div class="day-selector-bar" id="daySelectorBar" style="display:none;">
+    <div class="day-selector-inner" id="dayTabs"></div>
+  </div>
+
+  <div class="container">
+    <div id="scheduleByDay"></div>
+
+    <div class="card" style="margin-top: 24px;">
+      <h2>5-ös terem klasszikus szavazás</h2>
+      <p class="hint">Foglaláskor szavazhatsz, hogy a következő héten az 5-ös teremben melyik régi film menjen.</p>
+      <ul id="pollList" class="poll-list">Betöltés...</ul>
+    </div>
+
+    <div class="card" style="margin-top: 24px;">
+      <h2>Aktuális filmek</h2>
+      <div id="posterGrid" class="poster-grid">Betöltés...</div>
+    </div>
+  </div>
+
+  <script src="/assets/js/common.js"></script>
+  <script src="/assets/js/index.js"></script>
+  <script>
+    (function() {
+      const saved = localStorage.getItem('cinedavid-theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', saved);
+    })();
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('cinedavid-theme', next);
+    });
+  </script>
+</body>
+</html>

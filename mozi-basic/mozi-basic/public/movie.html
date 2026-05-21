@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="hu" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineDavid - Film</title>
+  <link rel="stylesheet" href="/assets/css/style.css" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <style>
+    .movie-page { margin-top: 36px; }
+
+    .movie-hero-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      margin-bottom: 24px;
+      transition: background 0.25s;
+    }
+    .movie-poster-col {
+      background: var(--bg3);
+      position: relative;
+    }
+    .movie-poster-col img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      min-height: 280px;
+    }
+    .movie-info-col {
+      padding: 36px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+    }
+    .movie-eyebrow {
+      font-family: var(--mono, 'DM Mono', monospace);
+      font-size: 0.68rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--red);
+    }
+    #movieTitle {
+      font-family: var(--display, 'Bebas Neue', sans-serif);
+      font-size: 3rem;
+      letter-spacing: 3px;
+      color: var(--text);
+      line-height: 1;
+      margin: 0;
+    }
+    .movie-sub {
+      font-family: var(--mono, 'DM Mono', monospace);
+      font-size: 0.78rem;
+      color: var(--text3);
+      letter-spacing: 1px;
+    }
+
+    .schedule-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 28px;
+      transition: background 0.25s;
+    }
+    .schedule-card h2 {
+      font-family: var(--condensed, 'Barlow Condensed', sans-serif);
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text);
+      margin: 0 0 24px;
+      padding-left: 12px;
+      border-left: 3px solid var(--red);
+    }
+
+    @media (max-width: 700px) {
+      .movie-hero-card { grid-template-columns: 1fr; }
+      .movie-poster-col img { min-height: 220px; max-height: 300px; }
+      #movieTitle { font-size: 2.2rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="site-logo"><h1>Cine<span>David</span></h1></a>
+      <nav class="nav-links">
+        <a href="/">Főoldal</a>
+        <a href="/auth">Belépés</a>
+        <a href="/balance">Egyenleg</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" title="Téma váltása">
+        <span class="icon-moon">🌙</span>
+        <span class="icon-sun">☀️</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container movie-page">
+    <div class="movie-hero-card">
+      <div class="movie-poster-col">
+        <img id="moviePoster" alt="Film plakát" />
+      </div>
+      <div class="movie-info-col">
+        <div class="movie-eyebrow">// film részletei</div>
+        <h1 id="movieTitle">Betöltés...</h1>
+        <div class="movie-sub">Heti vetítési időpontok</div>
+      </div>
+    </div>
+
+    <div class="schedule-card">
+      <h2>Heti időpontok</h2>
+      <div id="movieSchedule" class="schedule-list">Betöltés...</div>
+    </div>
+  </main>
+
+  <script src="/assets/js/common.js"></script>
+  <script src="/assets/js/movie.js"></script>
+  <script>
+    (function() {
+      const saved = localStorage.getItem('cinedavid-theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', saved);
+    })();
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('cinedavid-theme', next);
+    });
+  </script>
+</body>
+</html>

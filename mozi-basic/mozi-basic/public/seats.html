@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="hu" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineDavid - Foglalás</title>
+  <link rel="stylesheet" href="/assets/css/style.css" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <style>
+    .seats-page { margin-top: 36px; }
+
+    .seats-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 32px;
+      transition: background 0.25s;
+    }
+    .seats-card h2 {
+      font-family: var(--condensed, 'Barlow Condensed', sans-serif);
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text);
+      margin: 0 0 6px;
+      padding-left: 12px;
+      border-left: 3px solid var(--red);
+    }
+    .seats-sub {
+      font-family: var(--mono, 'DM Mono', monospace);
+      font-size: 0.72rem;
+      letter-spacing: 1px;
+      color: var(--text3);
+      margin-bottom: 28px;
+      padding-left: 12px;
+    }
+
+    /* Screen indicator */
+    .screen-bar {
+      width: 60%;
+      max-width: 320px;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+      margin: 0 auto 8px;
+      border-radius: 2px;
+      opacity: 0.5;
+    }
+    .screen-label {
+      text-align: center;
+      font-family: var(--mono, 'DM Mono', monospace);
+      font-size: 0.62rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--text3);
+      margin-bottom: 20px;
+    }
+
+    /* Seat legend */
+    .seat-legend {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      padding: 12px 16px;
+      background: var(--bg3, #121620);
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono, 'DM Mono', monospace);
+      font-size: 0.72rem;
+      color: var(--text3);
+      letter-spacing: 0.5px;
+    }
+    .legend-dot {
+      width: 16px; height: 16px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+    .legend-dot.free { background: rgba(0,158,179,0.15); border: 1px solid var(--cyan); }
+    .legend-dot.selected { background: var(--success, #00a859); border: 1px solid var(--success); }
+    .legend-dot.reserved { background: var(--seat-res); border: 1px solid var(--seat-res-c); }
+
+    /* Summary bar */
+    .booking-summary {
+      background: var(--bg3, #121620);
+      border: 1px solid var(--border2);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      transition: background 0.25s;
+    }
+    .booking-summary-left {
+      font-family: var(--mono, 'DM Mono', monospace);
+      font-size: 0.82rem;
+      color: var(--text2);
+    }
+    .booking-summary-amount {
+      font-family: var(--display, 'Bebas Neue', sans-serif);
+      font-size: 1.8rem;
+      letter-spacing: 1px;
+      color: var(--text);
+    }
+
+    /* Poll box */
+    .poll-section {
+      margin-top: 24px;
+      background: var(--bg3, #121620);
+      border: 1px solid var(--border2);
+      border-radius: 10px;
+      padding: 20px;
+      transition: background 0.25s;
+    }
+    .poll-section legend {
+      font-family: var(--condensed, 'Barlow Condensed', sans-serif);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--cyan);
+      padding: 0 8px;
+    }
+
+    .submit-row {
+      margin-top: 24px;
+    }
+    .submit-row button[type="submit"] {
+      width: 100%;
+      padding: 16px;
+      font-size: 1.05rem;
+      letter-spacing: 2.5px;
+      border-radius: 10px;
+    }
+
+    #reserveMessage { margin-top: 14px; font-family: var(--mono, 'DM Mono', monospace); font-size: 0.82rem; }
+    #hoverInfo { font-family: var(--mono, 'DM Mono', monospace); font-size: 0.75rem; min-height: 1.4em; }
+    #balanceInfo { font-family: var(--mono, 'DM Mono', monospace); font-size: 0.78rem; }
+
+    /* Showtime selector */
+    .showtime-select-wrap { margin-bottom: 24px; }
+    .showtime-select-wrap label { margin-bottom: 8px; }
+
+    @media (max-width: 600px) {
+      .seats-card { padding: 20px; }
+      .booking-summary { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="site-logo"><h1>Cine<span>David</span></h1></a>
+      <nav class="nav-links">
+        <a href="/">Főoldal</a>
+        <a href="/auth">Belépés</a>
+        <a href="/balance">Egyenleg</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" title="Téma váltása">
+        <span class="icon-moon">🌙</span>
+        <span class="icon-sun">☀️</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container seats-page">
+    <div class="seats-card">
+      <h2>Ülőhely foglalás</h2>
+      <div class="seats-sub">// válassz vetítést és ülőhelyeket</div>
+
+      <form id="reserveForm">
+        <div id="showtimePicker" class="showtime-select-wrap">
+          <label for="showtimeSelect">Vetítés kiválasztása</label>
+          <select id="showtimeSelect" required></select>
+        </div>
+
+        <div id="showtimeSummary" class="showtime-summary"></div>
+        <p id="hoverInfo" class="hint">Mozgasd az egeret egy ülőhely fölé a részletekért.</p>
+
+        <div class="screen-bar"></div>
+        <div class="screen-label">vászon</div>
+
+        <div class="seat-legend">
+          <div class="legend-item"><div class="legend-dot free"></div>Szabad</div>
+          <div class="legend-item"><div class="legend-dot selected"></div>Kiválasztott</div>
+          <div class="legend-item"><div class="legend-dot reserved"></div>Foglalt</div>
+        </div>
+
+        <div id="seatGrid" class="seat-grid"></div>
+
+        <div class="booking-summary">
+          <div class="booking-summary-left" id="selectedSummary">Kiválasztott: 0 ülőhely</div>
+          <div class="booking-summary-amount" id="bookingTotal">0 Ft</div>
+        </div>
+        <div id="balanceInfo" class="hint" style="margin-top:8px;"></div>
+
+        <fieldset class="poll-section">
+          <legend>Opcionális szavazás — 5-ös terem</legend>
+          <p class="hint" style="margin: 8px 0 12px;">Ez nem befolyásolja a foglalásodat — arról dönt, melyik klasszikus film kerüljön az 5-ös terembe.</p>
+          <div id="voteOptions" class="vote-options"></div>
+        </fieldset>
+
+        <div class="submit-row">
+          <button type="submit">Foglalás véglegesítése →</button>
+        </div>
+      </form>
+
+      <p id="reserveMessage" class="message"></p>
+    </div>
+  </main>
+
+  <div id="crazyOverlay" style="display:none;">
+    <div id="crazyText">TE NORMÁLIS VAGY?!</div>
+  </div>
+
+  <script src="/assets/js/common.js"></script>
+  <script src="/assets/js/seats.js"></script>
+  <script>
+    (function() {
+      const saved = localStorage.getItem('cinedavid-theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', saved);
+    })();
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('cinedavid-theme', next);
+    });
+
+    // Summary szétválasztása Ft-ra
+    const origSummary = document.getElementById('selectedSummary');
+    const totalEl = document.getElementById('bookingTotal');
+    if (origSummary && totalEl) {
+      const obs = new MutationObserver(() => {
+        const txt = origSummary.textContent;
+        const match = txt.match(/(\d+)\s*\|\s*Összeg:\s*([\d\s]+)\s*Ft/);
+        if (match) {
+          origSummary.textContent = `Kiválasztott: ${match[1]} ülőhely`;
+          totalEl.textContent = parseInt(match[2].replace(/\s/g,'')).toLocaleString('hu-HU') + ' Ft';
+        }
+      });
+      obs.observe(origSummary, { childList:true, subtree:true, characterData:true });
+    }
+  </script>
+</body>
+</html>

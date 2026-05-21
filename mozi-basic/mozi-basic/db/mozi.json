@@ -1,0 +1,968 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "username": "root",
+      "password_hash": "$2b$10$SG6pp9l4czTxWuqiyX97heTMSOEjG5hv4x0PYYozcWYL5su/xSp72",
+      "balance_huf": 50000,
+      "role": "moderator"
+    },
+    {
+      "id": 2,
+      "username": "alma",
+      "password_hash": "$2b$10$oq53wN/l6n42N9MPmN7jYO97PpCleQiK2Gs.XdSOyWNlMDQei0aX2",
+      "balance_huf": 0,
+      "role": "user"
+    }
+  ],
+  "movies": [
+    {
+      "id": 1,
+      "title": "Dune: Part Two",
+      "image_url": "https://image.tmdb.org/t/p/original/xOMo8BRK7PfcJv9JCnx7s5hj0PX.jpg"
+    },
+    {
+      "id": 2,
+      "title": "Interstellar",
+      "image_url": "https://image.tmdb.org/t/p/original/rAiYTfKGqDCRIIqo664sY9XZIvQ.jpg"
+    },
+    {
+      "id": 4,
+      "title": "Oppenheimer",
+      "image_url": "https://image.tmdb.org/t/p/original/fm6KqXpk3M2HVveHwCrBSSBaO0V.jpg"
+    },
+    {
+      "id": 5,
+      "title": "K-Pop",
+      "image_url": "https://image.tmdb.org/t/p/original/w3Bi0wygeFQctn6AqFTwhGNXRwL.jpg"
+    },
+    {
+      "id": 6,
+      "title": "Elk*rtuk",
+      "image_url": "https://image.tmdb.org/t/p/original/wa6CeVeBBEtmCo8ScVik25SxCU3.jpg"
+    }
+  ],
+  "rooms": [
+    {
+      "id": 1,
+      "name": "Room 1"
+    },
+    {
+      "id": 2,
+      "name": "Room 2"
+    },
+    {
+      "id": 3,
+      "name": "Room 3"
+    },
+    {
+      "id": 4,
+      "name": "Room 4"
+    }
+  ],
+  "showtimes": [
+    {
+      "id": 1,
+      "movie_id": 1,
+      "room_id": 1,
+      "start_time": "2026-05-22T18:30:00",
+      "seat_price_huf": 2200
+    },
+    {
+      "id": 2,
+      "movie_id": 1,
+      "room_id": 2,
+      "start_time": "2026-05-24T20:00:00",
+      "seat_price_huf": 2200
+    },
+    {
+      "id": 3,
+      "movie_id": 1,
+      "room_id": 3,
+      "start_time": "2026-05-26T17:00:00",
+      "seat_price_huf": 2200
+    },
+    {
+      "id": 4,
+      "movie_id": 1,
+      "room_id": 4,
+      "start_time": "2026-05-29T19:30:00",
+      "seat_price_huf": 2200
+    },
+    {
+      "id": 5,
+      "movie_id": 2,
+      "room_id": 2,
+      "start_time": "2026-05-23T20:30:00",
+      "seat_price_huf": 2100
+    },
+    {
+      "id": 6,
+      "movie_id": 2,
+      "room_id": 4,
+      "start_time": "2026-05-25T18:00:00",
+      "seat_price_huf": 2100
+    },
+    {
+      "id": 7,
+      "movie_id": 2,
+      "room_id": 1,
+      "start_time": "2026-05-27T21:00:00",
+      "seat_price_huf": 2100
+    },
+    {
+      "id": 8,
+      "movie_id": 2,
+      "room_id": 3,
+      "start_time": "2026-05-30T17:30:00",
+      "seat_price_huf": 2100
+    },
+    {
+      "id": 9,
+      "movie_id": 2,
+      "room_id": 2,
+      "start_time": "2026-06-01T20:00:00",
+      "seat_price_huf": 2100
+    },
+    {
+      "id": 10,
+      "movie_id": 4,
+      "room_id": 4,
+      "start_time": "2026-05-22T19:00:00",
+      "seat_price_huf": 2400
+    },
+    {
+      "id": 11,
+      "movie_id": 4,
+      "room_id": 1,
+      "start_time": "2026-05-24T16:30:00",
+      "seat_price_huf": 2400
+    },
+    {
+      "id": 12,
+      "movie_id": 4,
+      "room_id": 2,
+      "start_time": "2026-05-27T19:00:00",
+      "seat_price_huf": 2400
+    },
+    {
+      "id": 13,
+      "movie_id": 4,
+      "room_id": 3,
+      "start_time": "2026-05-29T21:00:00",
+      "seat_price_huf": 2400
+    },
+    {
+      "id": 14,
+      "movie_id": 4,
+      "room_id": 4,
+      "start_time": "2026-05-31T18:00:00",
+      "seat_price_huf": 2400
+    },
+    {
+      "id": 15,
+      "movie_id": 5,
+      "room_id": 1,
+      "start_time": "2026-05-25T10:30:00",
+      "seat_price_huf": 1500
+    },
+    {
+      "id": 16,
+      "movie_id": 6,
+      "room_id": 1,
+      "start_time": "2026-05-28T19:20:00",
+      "seat_price_huf": 99
+    }
+  ],
+  "room_seats": [],
+  "seats": [
+    {
+      "id": 1,
+      "room_id": 1,
+      "row_num": 1,
+      "seat_num": 1
+    },
+    {
+      "id": 2,
+      "room_id": 1,
+      "row_num": 1,
+      "seat_num": 2
+    },
+    {
+      "id": 3,
+      "room_id": 1,
+      "row_num": 1,
+      "seat_num": 3
+    },
+    {
+      "id": 4,
+      "room_id": 1,
+      "row_num": 1,
+      "seat_num": 4
+    },
+    {
+      "id": 5,
+      "room_id": 1,
+      "row_num": 1,
+      "seat_num": 5
+    },
+    {
+      "id": 6,
+      "room_id": 1,
+      "row_num": 1,
+      "seat_num": 6
+    },
+    {
+      "id": 7,
+      "room_id": 1,
+      "row_num": 1,
+      "seat_num": 7
+    },
+    {
+      "id": 8,
+      "room_id": 1,
+      "row_num": 1,
+      "seat_num": 8
+    },
+    {
+      "id": 9,
+      "room_id": 1,
+      "row_num": 2,
+      "seat_num": 1
+    },
+    {
+      "id": 10,
+      "room_id": 1,
+      "row_num": 2,
+      "seat_num": 2
+    },
+    {
+      "id": 11,
+      "room_id": 1,
+      "row_num": 2,
+      "seat_num": 3
+    },
+    {
+      "id": 12,
+      "room_id": 1,
+      "row_num": 2,
+      "seat_num": 4
+    },
+    {
+      "id": 13,
+      "room_id": 1,
+      "row_num": 2,
+      "seat_num": 5
+    },
+    {
+      "id": 14,
+      "room_id": 1,
+      "row_num": 2,
+      "seat_num": 6
+    },
+    {
+      "id": 15,
+      "room_id": 1,
+      "row_num": 2,
+      "seat_num": 7
+    },
+    {
+      "id": 16,
+      "room_id": 1,
+      "row_num": 2,
+      "seat_num": 8
+    },
+    {
+      "id": 17,
+      "room_id": 1,
+      "row_num": 3,
+      "seat_num": 1
+    },
+    {
+      "id": 18,
+      "room_id": 1,
+      "row_num": 3,
+      "seat_num": 2
+    },
+    {
+      "id": 19,
+      "room_id": 1,
+      "row_num": 3,
+      "seat_num": 3
+    },
+    {
+      "id": 20,
+      "room_id": 1,
+      "row_num": 3,
+      "seat_num": 4
+    },
+    {
+      "id": 21,
+      "room_id": 1,
+      "row_num": 3,
+      "seat_num": 5
+    },
+    {
+      "id": 22,
+      "room_id": 1,
+      "row_num": 3,
+      "seat_num": 6
+    },
+    {
+      "id": 23,
+      "room_id": 1,
+      "row_num": 3,
+      "seat_num": 7
+    },
+    {
+      "id": 24,
+      "room_id": 1,
+      "row_num": 3,
+      "seat_num": 8
+    },
+    {
+      "id": 25,
+      "room_id": 1,
+      "row_num": 4,
+      "seat_num": 1
+    },
+    {
+      "id": 26,
+      "room_id": 1,
+      "row_num": 4,
+      "seat_num": 2
+    },
+    {
+      "id": 27,
+      "room_id": 1,
+      "row_num": 4,
+      "seat_num": 3
+    },
+    {
+      "id": 28,
+      "room_id": 1,
+      "row_num": 4,
+      "seat_num": 4
+    },
+    {
+      "id": 29,
+      "room_id": 1,
+      "row_num": 4,
+      "seat_num": 5
+    },
+    {
+      "id": 30,
+      "room_id": 1,
+      "row_num": 4,
+      "seat_num": 6
+    },
+    {
+      "id": 31,
+      "room_id": 1,
+      "row_num": 4,
+      "seat_num": 7
+    },
+    {
+      "id": 32,
+      "room_id": 1,
+      "row_num": 4,
+      "seat_num": 8
+    },
+    {
+      "id": 33,
+      "room_id": 2,
+      "row_num": 1,
+      "seat_num": 1
+    },
+    {
+      "id": 34,
+      "room_id": 2,
+      "row_num": 1,
+      "seat_num": 2
+    },
+    {
+      "id": 35,
+      "room_id": 2,
+      "row_num": 1,
+      "seat_num": 3
+    },
+    {
+      "id": 36,
+      "room_id": 2,
+      "row_num": 1,
+      "seat_num": 4
+    },
+    {
+      "id": 37,
+      "room_id": 2,
+      "row_num": 1,
+      "seat_num": 5
+    },
+    {
+      "id": 38,
+      "room_id": 2,
+      "row_num": 1,
+      "seat_num": 6
+    },
+    {
+      "id": 39,
+      "room_id": 2,
+      "row_num": 1,
+      "seat_num": 7
+    },
+    {
+      "id": 40,
+      "room_id": 2,
+      "row_num": 1,
+      "seat_num": 8
+    },
+    {
+      "id": 41,
+      "room_id": 2,
+      "row_num": 2,
+      "seat_num": 1
+    },
+    {
+      "id": 42,
+      "room_id": 2,
+      "row_num": 2,
+      "seat_num": 2
+    },
+    {
+      "id": 43,
+      "room_id": 2,
+      "row_num": 2,
+      "seat_num": 3
+    },
+    {
+      "id": 44,
+      "room_id": 2,
+      "row_num": 2,
+      "seat_num": 4
+    },
+    {
+      "id": 45,
+      "room_id": 2,
+      "row_num": 2,
+      "seat_num": 5
+    },
+    {
+      "id": 46,
+      "room_id": 2,
+      "row_num": 2,
+      "seat_num": 6
+    },
+    {
+      "id": 47,
+      "room_id": 2,
+      "row_num": 2,
+      "seat_num": 7
+    },
+    {
+      "id": 48,
+      "room_id": 2,
+      "row_num": 2,
+      "seat_num": 8
+    },
+    {
+      "id": 49,
+      "room_id": 2,
+      "row_num": 3,
+      "seat_num": 1
+    },
+    {
+      "id": 50,
+      "room_id": 2,
+      "row_num": 3,
+      "seat_num": 2
+    },
+    {
+      "id": 51,
+      "room_id": 2,
+      "row_num": 3,
+      "seat_num": 3
+    },
+    {
+      "id": 52,
+      "room_id": 2,
+      "row_num": 3,
+      "seat_num": 4
+    },
+    {
+      "id": 53,
+      "room_id": 2,
+      "row_num": 3,
+      "seat_num": 5
+    },
+    {
+      "id": 54,
+      "room_id": 2,
+      "row_num": 3,
+      "seat_num": 6
+    },
+    {
+      "id": 55,
+      "room_id": 2,
+      "row_num": 3,
+      "seat_num": 7
+    },
+    {
+      "id": 56,
+      "room_id": 2,
+      "row_num": 3,
+      "seat_num": 8
+    },
+    {
+      "id": 57,
+      "room_id": 2,
+      "row_num": 4,
+      "seat_num": 1
+    },
+    {
+      "id": 58,
+      "room_id": 2,
+      "row_num": 4,
+      "seat_num": 2
+    },
+    {
+      "id": 59,
+      "room_id": 2,
+      "row_num": 4,
+      "seat_num": 3
+    },
+    {
+      "id": 60,
+      "room_id": 2,
+      "row_num": 4,
+      "seat_num": 4
+    },
+    {
+      "id": 61,
+      "room_id": 2,
+      "row_num": 4,
+      "seat_num": 5
+    },
+    {
+      "id": 62,
+      "room_id": 2,
+      "row_num": 4,
+      "seat_num": 6
+    },
+    {
+      "id": 63,
+      "room_id": 2,
+      "row_num": 4,
+      "seat_num": 7
+    },
+    {
+      "id": 64,
+      "room_id": 2,
+      "row_num": 4,
+      "seat_num": 8
+    },
+    {
+      "id": 65,
+      "room_id": 3,
+      "row_num": 1,
+      "seat_num": 1
+    },
+    {
+      "id": 66,
+      "room_id": 3,
+      "row_num": 1,
+      "seat_num": 2
+    },
+    {
+      "id": 67,
+      "room_id": 3,
+      "row_num": 1,
+      "seat_num": 3
+    },
+    {
+      "id": 68,
+      "room_id": 3,
+      "row_num": 1,
+      "seat_num": 4
+    },
+    {
+      "id": 69,
+      "room_id": 3,
+      "row_num": 1,
+      "seat_num": 5
+    },
+    {
+      "id": 70,
+      "room_id": 3,
+      "row_num": 1,
+      "seat_num": 6
+    },
+    {
+      "id": 71,
+      "room_id": 3,
+      "row_num": 1,
+      "seat_num": 7
+    },
+    {
+      "id": 72,
+      "room_id": 3,
+      "row_num": 1,
+      "seat_num": 8
+    },
+    {
+      "id": 73,
+      "room_id": 3,
+      "row_num": 2,
+      "seat_num": 1
+    },
+    {
+      "id": 74,
+      "room_id": 3,
+      "row_num": 2,
+      "seat_num": 2
+    },
+    {
+      "id": 75,
+      "room_id": 3,
+      "row_num": 2,
+      "seat_num": 3
+    },
+    {
+      "id": 76,
+      "room_id": 3,
+      "row_num": 2,
+      "seat_num": 4
+    },
+    {
+      "id": 77,
+      "room_id": 3,
+      "row_num": 2,
+      "seat_num": 5
+    },
+    {
+      "id": 78,
+      "room_id": 3,
+      "row_num": 2,
+      "seat_num": 6
+    },
+    {
+      "id": 79,
+      "room_id": 3,
+      "row_num": 2,
+      "seat_num": 7
+    },
+    {
+      "id": 80,
+      "room_id": 3,
+      "row_num": 2,
+      "seat_num": 8
+    },
+    {
+      "id": 81,
+      "room_id": 3,
+      "row_num": 3,
+      "seat_num": 1
+    },
+    {
+      "id": 82,
+      "room_id": 3,
+      "row_num": 3,
+      "seat_num": 2
+    },
+    {
+      "id": 83,
+      "room_id": 3,
+      "row_num": 3,
+      "seat_num": 3
+    },
+    {
+      "id": 84,
+      "room_id": 3,
+      "row_num": 3,
+      "seat_num": 4
+    },
+    {
+      "id": 85,
+      "room_id": 3,
+      "row_num": 3,
+      "seat_num": 5
+    },
+    {
+      "id": 86,
+      "room_id": 3,
+      "row_num": 3,
+      "seat_num": 6
+    },
+    {
+      "id": 87,
+      "room_id": 3,
+      "row_num": 3,
+      "seat_num": 7
+    },
+    {
+      "id": 88,
+      "room_id": 3,
+      "row_num": 3,
+      "seat_num": 8
+    },
+    {
+      "id": 89,
+      "room_id": 3,
+      "row_num": 4,
+      "seat_num": 1
+    },
+    {
+      "id": 90,
+      "room_id": 3,
+      "row_num": 4,
+      "seat_num": 2
+    },
+    {
+      "id": 91,
+      "room_id": 3,
+      "row_num": 4,
+      "seat_num": 3
+    },
+    {
+      "id": 92,
+      "room_id": 3,
+      "row_num": 4,
+      "seat_num": 4
+    },
+    {
+      "id": 93,
+      "room_id": 3,
+      "row_num": 4,
+      "seat_num": 5
+    },
+    {
+      "id": 94,
+      "room_id": 3,
+      "row_num": 4,
+      "seat_num": 6
+    },
+    {
+      "id": 95,
+      "room_id": 3,
+      "row_num": 4,
+      "seat_num": 7
+    },
+    {
+      "id": 96,
+      "room_id": 3,
+      "row_num": 4,
+      "seat_num": 8
+    },
+    {
+      "id": 97,
+      "room_id": 4,
+      "row_num": 1,
+      "seat_num": 1
+    },
+    {
+      "id": 98,
+      "room_id": 4,
+      "row_num": 1,
+      "seat_num": 2
+    },
+    {
+      "id": 99,
+      "room_id": 4,
+      "row_num": 1,
+      "seat_num": 3
+    },
+    {
+      "id": 100,
+      "room_id": 4,
+      "row_num": 1,
+      "seat_num": 4
+    },
+    {
+      "id": 101,
+      "room_id": 4,
+      "row_num": 1,
+      "seat_num": 5
+    },
+    {
+      "id": 102,
+      "room_id": 4,
+      "row_num": 1,
+      "seat_num": 6
+    },
+    {
+      "id": 103,
+      "room_id": 4,
+      "row_num": 1,
+      "seat_num": 7
+    },
+    {
+      "id": 104,
+      "room_id": 4,
+      "row_num": 1,
+      "seat_num": 8
+    },
+    {
+      "id": 105,
+      "room_id": 4,
+      "row_num": 2,
+      "seat_num": 1
+    },
+    {
+      "id": 106,
+      "room_id": 4,
+      "row_num": 2,
+      "seat_num": 2
+    },
+    {
+      "id": 107,
+      "room_id": 4,
+      "row_num": 2,
+      "seat_num": 3
+    },
+    {
+      "id": 108,
+      "room_id": 4,
+      "row_num": 2,
+      "seat_num": 4
+    },
+    {
+      "id": 109,
+      "room_id": 4,
+      "row_num": 2,
+      "seat_num": 5
+    },
+    {
+      "id": 110,
+      "room_id": 4,
+      "row_num": 2,
+      "seat_num": 6
+    },
+    {
+      "id": 111,
+      "room_id": 4,
+      "row_num": 2,
+      "seat_num": 7
+    },
+    {
+      "id": 112,
+      "room_id": 4,
+      "row_num": 2,
+      "seat_num": 8
+    },
+    {
+      "id": 113,
+      "room_id": 4,
+      "row_num": 3,
+      "seat_num": 1
+    },
+    {
+      "id": 114,
+      "room_id": 4,
+      "row_num": 3,
+      "seat_num": 2
+    },
+    {
+      "id": 115,
+      "room_id": 4,
+      "row_num": 3,
+      "seat_num": 3
+    },
+    {
+      "id": 116,
+      "room_id": 4,
+      "row_num": 3,
+      "seat_num": 4
+    },
+    {
+      "id": 117,
+      "room_id": 4,
+      "row_num": 3,
+      "seat_num": 5
+    },
+    {
+      "id": 118,
+      "room_id": 4,
+      "row_num": 3,
+      "seat_num": 6
+    },
+    {
+      "id": 119,
+      "room_id": 4,
+      "row_num": 3,
+      "seat_num": 7
+    },
+    {
+      "id": 120,
+      "room_id": 4,
+      "row_num": 3,
+      "seat_num": 8
+    },
+    {
+      "id": 121,
+      "room_id": 4,
+      "row_num": 4,
+      "seat_num": 1
+    },
+    {
+      "id": 122,
+      "room_id": 4,
+      "row_num": 4,
+      "seat_num": 2
+    },
+    {
+      "id": 123,
+      "room_id": 4,
+      "row_num": 4,
+      "seat_num": 3
+    },
+    {
+      "id": 124,
+      "room_id": 4,
+      "row_num": 4,
+      "seat_num": 4
+    },
+    {
+      "id": 125,
+      "room_id": 4,
+      "row_num": 4,
+      "seat_num": 5
+    },
+    {
+      "id": 126,
+      "room_id": 4,
+      "row_num": 4,
+      "seat_num": 6
+    },
+    {
+      "id": 127,
+      "room_id": 4,
+      "row_num": 4,
+      "seat_num": 7
+    },
+    {
+      "id": 128,
+      "room_id": 4,
+      "row_num": 4,
+      "seat_num": 8
+    }
+  ],
+  "reservations": [],
+  "reservation_items": [],
+  "reservation_votes": [],
+  "poll_options": [
+    {
+      "id": 1,
+      "label": "Blade Runner 2049",
+      "votes": 0
+    },
+    {
+      "id": 2,
+      "label": "The Matrix",
+      "votes": 0
+    },
+    {
+      "id": 3,
+      "label": "Inception",
+      "votes": 0
+    }
+  ]
+}

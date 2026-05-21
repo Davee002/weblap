@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Selected seat">
+  <rect x="22" y="18" width="76" height="45" rx="12" fill="#596475"/>
+  <rect x="18" y="58" width="84" height="36" rx="10" fill="#6e7b8f"/>
+  <rect x="28" y="88" width="64" height="10" rx="5" fill="#4b5463"/>
+</svg>
